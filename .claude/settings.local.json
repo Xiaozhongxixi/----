@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install *)",
+      "Bash(python -m PyInstaller build_win_pkg.spec)",
+      "Bash(python -c ' *)",
+      "Bash(where exiftool *)",
+      "Bash(python -c \"import shutil; print\\(shutil.which\\('exiftool'\\)\\)\")",
+      "Bash(timeout 30 python -c ' *)",
+      "Bash(rm -rf build)",
+      "Bash(rm -f dist/semi-utils.exe)",
+      "Bash(python *)"
+    ]
+  }
+}

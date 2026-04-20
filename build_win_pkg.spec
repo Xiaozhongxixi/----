@@ -1,0 +1,60 @@
+# -*- mode: python ; coding: utf-8 -*-
+
+
+a = Analysis(
+    ['gui.py'],
+    pathex=[],
+    binaries=[],
+    datas=[
+        ('./templates', './templates'),
+        ('./static', './static'),
+        ('./config', './config'),
+        ('./pyproject.toml', '.'),
+    ],
+    hiddenimports=[
+        'PySide6.QtCore',
+        'PySide6.QtGui',
+        'PySide6.QtWidgets',
+        'processor',
+        'processor.core',
+        'processor.filters',
+        'processor.generators',
+        'processor.mergers',
+        'processor.types',
+        'core',
+        'core.configs',
+        'core.jinja2renders',
+        'core.logger',
+        'core.util',
+        'numpy',
+        'numpy.core._multiarray_umath',
+    ],
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=['tomli'],
+    noarchive=False,
+)
+pyz = PYZ(a.pure)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    a.binaries,
+    a.datas,
+    [],
+    name='嘻嘻小钟の水印工具',
+    icon='./static/logo.ico',
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=True,
+    upx_exclude=[],
+    runtime_tmpdir=None,
+    console=False,
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+)
